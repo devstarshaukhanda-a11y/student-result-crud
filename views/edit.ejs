@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Student</title>
+</head>
+<body>
+
+<h2>Edit Student</h2>
+
+<form action="/students/update/<%= student._id %>" method="POST">
+
+  Name:
+  <input type="text" name="name" value="<%= student.name %>" required><br><br>
+
+  Roll No:
+  <input type="text" name="rollNo" value="<%= student.rollNo %>" min="1" required oninput="validateRollNo(this)"><br><br>
+  <small id="rollNoError" style="color:red; display:none;"></small>
+
+  <script>
+  function validateRollNo(input) {
+  const error = document.getElementById("rollNoError");
+
+  // agar number nahi hai
+  if (!/^\d*$/.test(input.value)) {
+    error.innerText = "❌ Only numeric values allowed";
+    error.style.display = "block";
+
+    // last entered character remove
+    input.value = input.value.replace(/\D/g, "");
+  } else {
+    error.style.display = "none";
+  }
+}
+</script>
+
+  English:
+  <input type="text" name="english" value="<%= student.english %>" min="0" max="100" required><br><br>
+  
+
+  Maths:
+  <input type="number" name="maths" value="<%= student.maths %>" min="0" max="100" required><br><br>
+
+  Science:
+  <input type="number" name="science" value="<%= student.science %>" min="0" max="100" required><br><br>
+
+  Social:
+  <input type="number" name="social" value="<%= student.social %>" min="0" max="100" required><br><br>
+
+  Computer:
+  <input type="number" name="computer" value="<%= student.computer %>" min="0" max="100" required><br><br>
+ 
+
+
+  <button type="submit">Update Student</button>
+
+</form>
+
+</body>
+</html>
